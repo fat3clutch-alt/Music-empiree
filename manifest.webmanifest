@@ -1,0 +1,9 @@
+{
+  "name": "Music Empire",
+  "short_name": "Music Empire",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#151321",
+  "theme_color": "#171329",
+  "description": "A mobile music career simulator."
+}

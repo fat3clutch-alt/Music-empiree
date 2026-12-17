@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171329">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Music Empire">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Music Empire</title>
+<style>
+:root{color-scheme:dark;--bg:#151321;--panel:#211d30;--purple:#7545a1;--muted:#b9aecb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f0ff;font:15px system-ui,-apple-system,sans-serif}
+.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+header{padding:20px;background:radial-gradient(ellipse at 90% 0%,#7544a8,transparent 48%),linear-gradient(120deg,#241737,#171329)}
+h1{font-size:28px;margin:8px 0 3px;letter-spacing:-1px}h1 span{color:#d4a1f2}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}.stat,.panel{background:#ffffff0c;border:1px solid #ffffff19;border-radius:13px;padding:12px}.stat b{display:block;font-size:19px}
+nav{display:flex;gap:6px;overflow:auto;padding:10px;background:#100e19;position:sticky;top:0;z-index:2}
+button,select,input,textarea{font:inherit}button{border:1px solid #ffffff25;border-radius:10px;padding:10px 12px;background:#ffffff0c;color:#f5f0ff}button.primary{background:var(--purple);border-color:#a77ac8;font-weight:700}button.active{background:var(--purple)}
+nav button{white-space:nowrap}.content{padding:15px}.screen{display:none}.screen.active{display:block}
+.panel{background:var(--panel);margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input,select,textarea{width:100%;background:#151321;color:white;border:1px solid #625476;border-radius:9px;padding:11px}
+label{display:block;margin:10px 0 5px;color:#c7bbd7;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.notice{background:#8a63b41b;border:1px solid #a47ac644;padding:11px;border-radius:10px;margin:12px 0}
+.person{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff18}.avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#794eaa,#332847);display:grid;place-items:center}
+.person .info{flex:1;min-width:0}.pill{font-size:11px;background:#ffffff16;padding:3px 8px;border-radius:20px}
+.bar{height:7px;background:#ffffff20;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#8d59bd,#d6a3ef)}
+.feed{padding:8px 0;border-bottom:1px solid #ffffff18;font-size:13px}.small{font-size:12px;color:var(--muted)}
+h2{font-size:20px;margin:5px 0}.hidden{display:none!important}
+</style>
+</head>
+<body><main class="app">
+<header>
+ <div class="row"><div><div class="pill">MUSIC CAREER SIMULATOR</div><h1>MUSIC <span>EMPIRE</span></h1><div class="muted">Your career. Your sound. Your empire.</div></div><div class="pill">DAY <b id="day">1</b></div></div>
+ <div class="stats"><div class="stat"><span class="muted">Cash</span><b id="cash">$5,000</b></div><div class="stat"><span class="muted">Fans</span><b id="fans">250</b></div><div class="stat"><span class="muted">Streams</span><b id="streams">0</b></div><div class="stat"><span class="muted">Reputation</span><b id="rep">5 / 100</b></div></div>
+</header>
+<nav>
+<button class="active" data-tab="home">Home</button><button data-tab="studio">Studio</button><button data-tab="artists">Artists</button><button data-tab="producers">Producers</button><button data-tab="career">Career</button>
+</nav>
+<div class="content">
+<section class="screen active" id="home">
+ <h2 id="welcome">Welcome to the industry.</h2><div class="muted">Every superstar starts somewhere.</div>
+ <div class="notice" id="headline">Make your first song, meet artists, or build your skills.</div>
+ <div class="grid"><button class="primary" data-go="studio">🎙 Make music</button><button data-go="artists">🤝 Meet artists</button><button data-go="career">📈 Build career</button><button data-action="nextday">⏭ End day</button></div>
+ <div class="panel" style="margin-top:12px"><div class="row"><b>Career progress</b><span class="pill" id="rank">Unknown</span></div><div class="bar" style="margin:10px 0"><span id="xpbar" style="width:0%"></span></div><div class="small" id="xptext">0 / 100 XP · Music skill 1</div></div>
+ <div class="panel"><b>Industry news</b><div id="feed" class="muted" style="margin-top:8px">Your story is just beginning.</div></div>
+</section>
+<section class="screen" id="studio">
+ <h2>Recording studio</h2><p class="muted">Choose your sound, producer, and song theme.</p>
+ <div class="panel"><label>Song title</label><input id="songtitle" value="First Day Out" maxlength="45">
+ <label>Genre</label><select id="genre"><option>Hip-Hop / Rap</option><option>Trap</option><option>Drill</option><option>R&B</option><option>Pop</option><option>Alternative</option><option>Electronic</option><option>Indie</option></select>
+ <label>Beat style</label><select id="beat"><option>Melodic</option><option>Hard-hitting</option><option>Dark</option><option>Chill</option><option>Experimental</option><option>Old school</option></select>
+ <label>Producer</label><select id="producerChoice"></select><div class="notice small" id="producerInfo">Choose a producer.</div>
+ <label>Song theme</label><select id="theme"><option>Ambition</option><option>Personal story</option><option>Celebration</option><option>Love</option><option>Confidence</option><option>Struggle and growth</option></select>
+ <label>Lyrics / notes (optional)</label><textarea id="lyrics" rows="2" maxlength="300" placeholder="Your song notes..."></textarea>
+ <p class="row"><span class="muted">Session cost</span><b id="recordCost">$300</b></p><button class="primary" style="width:100%" data-action="record">Record song</button></div>
+ <div class="panel"><b>Your discography</b><div id="songs" class="muted" style="margin-top:8px">No songs released yet.</div></div>
+</section>
+<section class="screen" id="artists">
+ <h2>Artist network</h2><p class="muted">Build fictional in-game connections with real-world artists.</p>
+ <input id="artistSearch" placeholder="Search artists..." style="margin-bottom:8px"><select id="artistFilter"><option>All artists</option><option>Mainstream</option><option>Underground</option><option>Rising</option></select>
+ <div id="artistList"></div><div id="artistDetail" class="panel hidden" style="margin-top:12px"></div>
+</section>
+<section class="screen" id="producers">
+ <h2>Producer directory</h2><p class="muted">Fictional game fees and connections. Includes mainstream and underground producers.</p>
+ <input id="producerSearch" placeholder="Search producers..." style="margin-bottom:8px"><select id="producerFilter"><option>All producers</option><option>Mainstream</option><option>Underground</option><option>Rising</option></select><div id="producerList"></div>
+</section>
+<section class="screen" id="career">
+ <h2>Career & lifestyle</h2><div class="panel"><b>Your artist profile</b><label>Artist name</label><input id="artistName" maxlength="24" placeholder="Choose your artist name"><button class="primary" style="width:100%;margin-top:8px" data-action="name">Save artist name</button><p class="small">Current name: <b id="nameDisplay">New Artist</b></p></div>
+ <div class="panel"><b>Career activities</b><button style="width:100%;margin-top:8px" data-action="practice">🎹 Practice music (+skill)</button><button style="width:100%;margin-top:8px" data-action="post">📱 Post on social media</button><button style="width:100%;margin-top:8px" data-action="network">🎟 Attend industry event ($150)</button><button style="width:100%;margin-top:8px" data-action="gig">🎤 Perform locally</button></div>
+ <div class="panel"><b>Home studio</b><p class="small">Upgrade your studio to improve your music skill.</p><button style="width:100%" data-action="upgrade">Upgrade studio — $2,000</button></div>
+ <div class="panel"><b>Save game</b><button style="width:100%" data-action="save">Save progress</button><button style="width:100%;margin-top:8px" data-action="reset">Restart career</button></div>
+</section>
+</div><footer class="small" style="padding:12px 16px;background:#100e19">Music Empire · Mobile Edition · <span id="status">Ready</span></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const artists=[
+["Drake","Mainstream","Hip-Hop / Rap, R&B"],["Kendrick Lamar","Mainstream","Hip-Hop / Rap"],["Travis Scott","Mainstream","Hip-Hop / Rap, Trap"],["Future","Mainstream","Hip-Hop / Rap, Trap"],["21 Savage","Mainstream","Hip-Hop / Rap"],["J. Cole","Mainstream","Hip-Hop / Rap"],["Tyler, The Creator","Mainstream","Hip-Hop / Rap, Alternative"],["Playboi Carti","Mainstream","Hip-Hop / Rap"],["Lil Baby","Mainstream","Hip-Hop / Rap"],["Nicki Minaj","Mainstream","Hip-Hop / Rap"],["SZA","Mainstream","R&B"],["The Weeknd","Mainstream","R&B, Pop"],["Doja Cat","Mainstream","Pop, Rap"],["Eminem","Mainstream","Hip-Hop / Rap"],["Rihanna","Mainstream","Pop, R&B"],["Don Toliver","Rising","Rap, R&B"],["Yeat","Rising","Rap, Trap"],["Denzel Curry","Rising","Rap"],["Freddie Gibbs","Rising","Rap"],["JPEGMAFIA","Underground","Experimental rap"],["Lucki","Underground","Rap"],["BabyTron","Underground","Rap"],["Nettspend","Underground","Rap"],["Osamason","Underground","Rap"],["Destroy Lonely","Rising","Rap"],["Ken Carson","Rising","Rap"],["SoFaygo","Underground","Rap"],["Cochise","Underground","Rap"],["Ski Mask the Slump God","Rising","Rap"],["Lancey Foux","Underground","Rap"],["Earl Sweatshirt","Underground","Rap"],["Little Simz","Rising","Rap"],["Central Cee","Rising","Rap"],["A$AP Rocky","Mainstream","Rap"]
+];
+const producers=[
+["Metro Boomin","Mainstream","Trap",2500],["Mike WiLL Made-It","Mainstream","Trap / Hip-Hop",2000],["Tay Keith","Mainstream","Hard rap",1500],["Wheezy","Mainstream","Melodic trap",1500],["Southside","Mainstream","Trap",1700],["Zaytoven","Mainstream","Trap",1500],["Murda Beatz","Mainstream","Trap",1800],["Pharrell Williams","Mainstream","Pop / Hip-Hop",3000],["Hit-Boy","Mainstream","Hip-Hop",2000],["Mustard","Mainstream","West Coast rap",1800],["The Alchemist","Mainstream","Sample-based hip-hop",2000],["40","Mainstream","Atmospheric hip-hop",2500],["ATL Jacob","Rising","Trap",1300],["CashMoneyAP","Rising","Trap",1200],["BNYX","Rising","Experimental trap",1400],["Pierre Bourne","Rising","Melodic trap",1600],["F1lthy","Underground","Experimental / Rage",900],["Evilgiane","Underground","Experimental rap",700],["Clams Casino","Underground","Atmospheric",900],["DJ Smokey","Underground","Phonk",500],["Cash Cobain","Underground","Drill / Rap",700],["Working on Dying","Underground","Underground trap",800],["Synthetic","Underground","Underground trap",600],["Surf Gang","Underground","Experimental rap",650],["Dylan Brady","Underground","Experimental pop",900],["Boi-1da","Mainstream","Hip-Hop / R&B",2000],["Wondagurl","Mainstream","Trap",1700],["London on da Track","Mainstream","Trap / R&B",1800],["Ronny J","Rising","Hard rap",1000],["Kenny Beats","Rising","Hip-Hop",1100]
+];
+const fresh=()=>({cash:5000,fans:250,streams:0,rep:5,day:1,xp:0,level:1,skill:1,studio:0,name:"New Artist",songs:[],relationships:{},logs:["Your career begins today."]});
+let s=fresh();try{const x=localStorage.getItem("me-save");if(x)s={...fresh(),...JSON.parse(x)}}catch(e){}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.floor(n).toLocaleString("en-US"),fmt=n=>Math.floor(n).toLocaleString("en-US");
+const rel=n=>s.relationships[n]||0,rank=()=>s.rep>=85?"Global Superstar":s.rep>=65?"Mainstream Star":s.rep>=40?"Rising Star":s.rep>=20?"Buzzing Artist":"Unknown";
+const log=t=>{s.logs.unshift("Day "+s.day+": "+t);s.logs=s.logs.slice(0,5)};
+const save=()=>{try{localStorage.setItem("me-save",JSON.stringify(s));$("status").textContent="Saved"}catch(e){$("status").textContent="Session only"}};
+const xp=n=>{s.xp+=n;while(s.xp>=100){s.xp-=100;s.level++;s.skill++;log("Career level "+s.level+" reached. Music skill improved.")}};
+const fee=n=>Math.max(100,producers.find(p=>p[0]===n)?.[3]||0-Math.floor((s.producerRelationships?.[n]||0)/10)*100);
+const update=()=>{
+$("day").textContent=s.day;$("cash").textContent=money(s.cash);$("fans").textContent=fmt(s.fans);$("streams").textContent=fmt(s.streams);$("rep").textContent=s.rep+" / 100";$("rank").textContent=rank();$("xpbar").style.width=s.xp+"%";$("xptext").textContent=s.xp+" / 100 XP · Music skill "+s.skill;$("welcome").textContent="Welcome, "+s.name+".";$("nameDisplay").textContent=s.name;$("feed").innerHTML=s.logs.map(x=>"<div class='feed'>"+esc(x)+"</div>").join("");$("headline").textContent=s.songs.length?"Your music is out in the world. Keep building your catalog and connections.":"Your first move is up to you. Make a song, meet artists, or build your skills.";
+$("songs").innerHTML=s.songs.length?s.songs.map(x=>"<div class='feed'><b>"+esc(x.title)+"</b><div class='small'>"+esc(x.genre)+" · Produced by "+esc(x.producer)+" · "+fmt(x.streams)+" streams</div></div>").join(""):"No songs released yet.";
+updateProducerInfo();
+};
+function updateProducerInfo(){let n=$("producerChoice").value,p=producers.find(x=>x[0]===n);let cost=n==="Self-produced"?0:Math.max(100,(p?.[3]||0)-Math.floor((s.producerRelationships[n]||0)/10)*100);$("producerInfo").textContent=n==="Self-produced"?"Free. Improve your own production skill.":"Game fee: "+money(cost)+" · "+p?.[1]+" · "+p?.[2];$("recordCost").textContent=money(300+cost)}
+function show(t){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===t));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));if(t==="artists")renderArtists();if(t==="producers")renderProducers()}
+function renderArtists(){let q=$("artistSearch").value.toLowerCase(),f=$("artistFilter").value;let list=artists.filter(a=>(a[0].toLowerCase().includes(q)||a[2].toLowerCase().includes(q))&&(f==="All artists"||a[1]===f));$("artistList").innerHTML=list.map(a=>`<div class="person"><div class="avatar">🎤</div><div class="info"><b>${esc(a[0])}</b><div class="small">${a[1]} · ${esc(a[2])}</div><div class="small">Relationship ${rel(a[0])}/100</div></div><button data-profile="${esc(a[0])}">Profile</button></div>`).join("")||"<p class='muted'>No matches.</p>"}
+function renderProducers(){let q=$("producerSearch").value.toLowerCase(),f=$("producerFilter").value;let list=producers.filter(p=>(p[0].toLowerCase().includes(q)||p[2].toLowerCase().includes(q))&&(f==="All producers"||p[1]===f));$("producerList").innerHTML="<div class='person'><div class='avatar'>🎚</div><div class='info'><b>Produce yourself</b><div class='small'>Independent · Free</div></div><button data-pick='Self-produced'>Select</button></div>"+list.map(p=>`<div class="person"><div class="avatar">🎛</div><div class="info"><b>${esc(p[0])}</b><div class="small">${p[1]} · ${esc(p[2])}</div><div class="small">Game fee ${money(p[3])}</div></div><button data-pick="${esc(p[0])}">Select</button></div>`).join("")}
+function profile(n){let a=artists.find(x=>x[0]===n);$("artistDetail").classList.remove("hidden");$("artistDetail").innerHTML=`<b>${esc(n)}</b> <span class="pill">${a[1]}</span><p class="small">${esc(a[2])}</p><p>Relationship: ${rel(n)}/100</p><div class="bar"><span style="width:${rel(n)}%"></span></div><p class="small">Fictional game relationship, not a claim about the real person's private life or availability.</p><div class="grid"><button class="primary" data-friend="${esc(n)}">Message ($50)</button><button data-collab="${esc(n)}">Request feature</button></div><p class="small">Feature requests unlock at relationship 15. Joint tour invitations unlock at 35.</p>`}
+function doAction(a){
+if(a==="nextday"){s.day++;let income=s.songs.reduce((n,x)=>n+Math.floor(x.streams*.025),0);s.cash+=income;s.songs.forEach(x=>{x.streams+=Math.floor(25+Math.random()*120);s.streams+=Math.floor(x.streams*.12)});s.fans+=s.songs.length*3+Math.floor(Math.random()*5);log("A new day begins. Streaming income: "+money(income)+".");xp(5)}
+if(a==="record"){let title=$("songtitle").value.trim(),p=$("producerChoice").value;if(!title){alert("Enter a song title.");return}let cost=300+(p==="Self-produced"?0:Math.max(100,(producers.find(x=>x[0]===p)?.[3]||0)-Math.floor((s.producerRelationships[p]||0)/10)*100));if(s.cash<cost){alert("Not enough cash for this session.");return}s.cash-=cost;let quality=Math.min(100,Math.floor(35+s.skill*4+(p==="Self-produced"?s.skill*3:18)+Math.random()*20));s.songs.push({title,genre:$("genre").value,producer:p,streams:0,quality});s.rep=Math.min(100,s.rep+2);log('Recorded "'+title+'" with '+p+". Quality "+quality+"/100.");xp(18);$("songtitle").value=""}
+if(a==="practice"){s.skill++;s.cash=Math.max(0,s.cash-50);xp(12);log("You practiced and improved your music skill.")}
+if(a==="post"){let n=15+Math.floor(Math.random()*50)+s.rep;s.fans+=n;s.rep=Math.min(100,s.rep+1);xp(7);log("Your social post reached new listeners. +"+n+" fans.")}
+if(a==="network"){if(s.cash<150){alert("You need $150.");return}s.cash-=150;let n=5+Math.floor(Math.random()*8);s.rep=Math.min(100,s.rep+n);xp(10);log("You attended an industry event. Reputation +"+n+".")}
+if(a==="gig"){let pay=250+s.rep*8;s.cash+=pay;s.fans+=30+Math.floor(s.rep/2);s.rep=Math.min(100,s.rep+3);xp(15);log("You performed locally and earned "+money(pay)+".")}
+if(a==="upgrade"){if(s.studio>=3||s.cash<2000){alert(s.studio>=3?"Studio fully upgraded.":"You need $2,000.");return}s.cash-=2000;s.studio++;s.skill+=2;xp(15);log("You upgraded your home studio to level "+s.studio+".")}
+if(a==="name"){let n=$("artistName").value.trim();if(!n){alert("Enter an artist name.");return}s.name=n;log("You introduced yourself as "+n+".")}
+if(a==="save"){save();log("Career saved.")}
+if(a==="reset"&&confirm("Restart your career? This clears your saved game.")){s=fresh();localStorage.removeItem("me-save");log("A new career begins.")}
+update();save()
+}
+$("producerChoice").innerHTML='<option value="Self-produced">Produce yourself — Free</option>'+producers.map(p=>`<option value="${esc(p[0])}">${esc(p[0])} — ${money(p[3])}</option>`).join("");
+$("producerChoice").addEventListener("change",updateProducerInfo);
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.tab){show(b.dataset.tab);return}if(b.dataset.go){show(b.dataset.go);return}if(b.dataset.action){doAction(b.dataset.action);return}
+if(b.dataset.profile){profile(b.dataset.profile);return}
+if(b.dataset.pick){$("producerChoice").value=b.dataset.pick;updateProducerInfo();show("studio");return}
+if(b.dataset.friend){let n=b.dataset.friend;if(s.cash<50){alert("You need $50.");return}s.cash-=50;s.relationships[n]=Math.min(100,rel(n)+5+Math.floor(Math.random()*7));log("You reached out to "+n+". Relationship increased.");profile(n);update();save();return}
+if(b.dataset.collab){let n=b.dataset.collab,r=rel(n),cost=Math.max(500,3000-r*25);if(r<15){alert("Build the relationship to 15 first.");return}if(s.cash<cost){alert("You need "+money(cost)+".");return}s.cash-=cost;s.relationships[n]=Math.min(100,r+8);s.fans+=100+r*4;s.rep=Math.min(100,s.rep+4);xp(25);log("You completed a fictional collaboration with "+n+".");profile(n);update();save()}
+});
+$("artistSearch").addEventListener("input",renderArtists);$("artistFilter").addEventListener("change",renderArtists);$("producerSearch").addEventListener("input",renderProducers);$("producerFilter").addEventListener("change",renderProducers);
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+update();renderArtists();renderProducers();
+})();
+</script>
+</body></html>
